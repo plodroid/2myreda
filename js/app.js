@@ -1,3 +1,4 @@
+(() => {
 const { CONFIG, CATEGORIES, PRODUCTS, localImages, getText } = window.MOMOData;
 const { LANGUAGES, t, localeFor } = window.MOMOI18n;
 
@@ -594,3 +595,5 @@ overlayRoot.addEventListener("click", event => {
 const renderInitial = () => { renderStaticCopy(); attachImageFallbacks(); };
 renderInitial();
 window.addEventListener("load", () => attachImageFallbacks());
+
+})();
