@@ -26,7 +26,8 @@ const state = {
   view: "grid",
   selectedProduct: null,
   selectedSize: "",
-  selectedColor: ""
+  selectedColor: "",
+  selectedQty: 1
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -255,9 +256,13 @@ function renderDrawer(type) {
 function renderProductModal(id) {
   const product = productById(id);
   if (!product) return;
+  const isDifferentProduct = state.selectedProduct !== id;
   state.selectedProduct = id;
-  state.selectedSize = state.selectedSize || product.sizes[0] || "";
-  state.selectedColor = state.selectedColor || product.options[0] || "";
+  if (isDifferentProduct) {
+    state.selectedSize = product.sizes[0] || "";
+    state.selectedColor = product.options[0] || "";
+    state.selectedQty = 1;
+  }
   const images = localImages(product);
   const isWished = state.wishlist.includes(id);
   const gallery = [
@@ -278,6 +283,7 @@ function renderProductModal(id) {
     '<p class="modal-description">' + escapeHTML(getText(product.description, state.lang)) + '</p>' +
     '<span class="option-label">' + localize("size") + '</span><div class="option-list">' + sizeOptions + '</div>' +
     '<span class="option-label">' + localize("color") + '</span><div class="option-list">' + colorOptions + '</div>' +
+    '<span class="option-label">' + localize("quantity") + '</span><div class="quantity-control modal-quantity"><button type="button" data-modal-qty="-1" aria-label="Decrease quantity">−</button><span id="modalQty">' + state.selectedQty + '</span><button type="button" data-modal-qty="1" aria-label="Increase quantity">+</button></div>' +
     '<div class="modal-actions"><button class="button button--orange" type="button" id="modalAddToBag">' + localize("addToBag") + ' <span>↗</span></button><button class="modal-wish" type="button" id="modalWishlist" aria-label="' + localize("wishlist") + '">' + (isWished ? "♥" : "♡") + '</button></div>' +
     '<div class="modal-details">★ ' + product.rating.toFixed(1) + ' · ' + product.reviews + ' reviews<br>' + localize("details") + '<br>' + localize("materials") + '</div></div></section>';
   openOverlay(html, "modal-backdrop");
@@ -444,6 +450,12 @@ function delegatedClick(event) {
     $$(".gallery-thumb", overlayRoot).forEach(button => button.classList.toggle("is-active", button === target));
     return;
   }
+  if (target.dataset.modalQty) {
+    const product = productById(state.selectedProduct);
+    state.selectedQty = Math.max(1, Math.min(product.stock, state.selectedQty + Number(target.dataset.modalQty)));
+    $("#modalQty", overlayRoot).textContent = state.selectedQty;
+    return;
+  }
   if (target.dataset.selectSize) {
     state.selectedSize = target.dataset.selectSize;
     $$(".option-chip[data-select-size]", overlayRoot).forEach(button => button.classList.toggle("is-selected", button === target));
@@ -455,7 +467,7 @@ function delegatedClick(event) {
     return;
   }
   if (target.id === "modalAddToBag") {
-    addToCart(state.selectedProduct, 1, state.selectedSize, state.selectedColor);
+    addToCart(state.selectedProduct, state.selectedQty, state.selectedSize, state.selectedColor);
     closeOverlay();
     return;
   }
@@ -504,6 +516,14 @@ overlayRoot.addEventListener("click", event => {
 });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeOverlay();
+  if (event.key === "Tab" && overlayRoot.innerHTML) {
+    const focusable = $("button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex=\"0\"]", overlayRoot).filter(node => node.offsetParent !== null);
+    if (focusable.length) {
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  }
   if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
     event.preventDefault(); $("#searchInput").focus();
   }
