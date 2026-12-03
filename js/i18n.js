@@ -1,5 +1,5 @@
 // Local UI copy. No translation APIs or runtime network calls.
-export const LANGUAGES = {
+const LANGUAGES = {
   en: { locale: "en-US", dir: "ltr", label: "English" },
   zh: { locale: "zh-CN", dir: "ltr", label: "简体中文" },
   id: { locale: "id-ID", dir: "ltr", label: "Bahasa Indonesia" },
@@ -165,11 +165,14 @@ const COPY = {
   }
 };
 
-export function t(key, lang = "en", values = {}) {
+function t(key, lang = "en", values = {}) {
   const template = COPY[lang]?.[key] ?? COPY.en[key] ?? key;
   return template.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
 }
 
-export function localeFor(lang = "en") {
+function localeFor(lang = "en") {
   return LANGUAGES[lang]?.locale || "en-US";
 }
+
+// Shared namespace for the classic-script, no-build setup.
+window.MOMOI18n = { LANGUAGES, t, localeFor };
