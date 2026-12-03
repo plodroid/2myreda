@@ -1,3 +1,4 @@
+(() => {
 // Local UI copy. No translation APIs or runtime network calls.
 const LANGUAGES = {
   en: { locale: "en-US", dir: "ltr", label: "English" },
@@ -176,3 +177,5 @@ function localeFor(lang = "en") {
 
 // Shared namespace for the classic-script, no-build setup.
 window.MOMOI18n = { LANGUAGES, t, localeFor };
+
+})();
