@@ -143,6 +143,14 @@ function renderActiveFilters() {
   $("#filterCount").textContent = count;
 }
 
+function popCount(node) {
+  if (!node) return;
+  node.classList.remove("is-pop");
+  void node.offsetWidth;
+  node.classList.add("is-pop");
+  node.addEventListener("animationend", () => node.classList.remove("is-pop"), { once: true });
+}
+
 function updateCounts() {
   $("#wishlistCount").textContent = state.wishlist.length;
   $("#cartCount").textContent = state.cart.reduce((sum, item) => sum + item.qty, 0);
@@ -167,6 +175,7 @@ function toggleWishlist(id) {
     showToast(localize("savedItem"));
   }
   updateCounts();
+  popCount($("#wishlistCount"));
   renderProducts();
   if ($(".drawer[data-drawer='wishlist']")) renderDrawer("wishlist");
   if (state.selectedProduct === id && $(".product-modal")) renderProductModal(id);
@@ -180,6 +189,7 @@ function addToCart(id, qty = 1, size = "", color = "") {
   if (existing) existing.qty = Math.min(existing.qty + qty, product.stock);
   else state.cart.push({ key, id, qty: Math.min(qty, product.stock), size, color });
   updateCounts();
+  popCount($("#cartCount"));
   showToast(localize("addedToBag"));
   renderProducts();
 }
