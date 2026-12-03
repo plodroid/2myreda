@@ -1,5 +1,5 @@
 // Central store configuration and demo catalog.
-export const CONFIG = {
+const CONFIG = {
   storeName: "MOMO Market",
   currency: "USD",
   locale: "en-US",
@@ -12,7 +12,7 @@ export const CONFIG = {
   }
 };
 
-export const CATEGORIES = [
+const CATEGORIES = [
   { id: "all", icon: "✳", names: { en: "All finds", zh: "全部好物", id: "Semua", es: "Todo", fr: "Tout", de: "Alles", ar: "الكل" } },
   { id: "tech", icon: "🎧", names: { en: "Tech", zh: "数码科技", id: "Teknologi", es: "Tecnología", fr: "Tech", de: "Technik", ar: "تقنية" } },
   { id: "gaming", icon: "🎮", names: { en: "Gaming", zh: "游戏", id: "Gaming", es: "Gaming", fr: "Gaming", de: "Gaming", ar: "ألعاب" } },
@@ -25,7 +25,7 @@ export const CATEGORIES = [
 
 const asset = (slug, view) => `${CONFIG.assetDirectory}${slug}_${view}.webp`;
 
-export const PRODUCTS = [
+const PRODUCTS = [
   {
     id: "p01", slug: "studio-headphones", category: "tech", price: 29.9, compareAtPrice: 49.9, badge: "Bestseller", rating: 4.9, reviews: 218, stock: 18, newest: 12, featured: true,
     name: { en: "Studio Wireless Headphones", zh: "无线头戴式耳机", id: "Headphone Nirkabel Studio", es: "Auriculares inalámbricos Studio", fr: "Casque sans fil Studio", de: "Studio-Wireless-Kopfhörer", ar: "سماعات رأس لاسلكية" },
@@ -100,7 +100,7 @@ export const PRODUCTS = [
   }
 ];
 
-export function localImages(product) {
+function localImages(product) {
   return {
     front: asset(product.slug, "front"),
     back: asset(product.slug, "back"),
@@ -108,7 +108,10 @@ export function localImages(product) {
   };
 }
 
-export function getText(value, lang = "en") {
+function getText(value, lang = "en") {
   if (value && typeof value === "object") return value[lang] || value.en || Object.values(value)[0] || "";
   return value ?? "";
 }
+
+// Shared namespace for the classic-script, no-build setup.
+window.MOMOData = { CONFIG, CATEGORIES, PRODUCTS, localImages, getText };
