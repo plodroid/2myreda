@@ -125,6 +125,7 @@ function renderProducts() {
   }).join("");
   renderActiveFilters();
   updateCounts();
+  attachImageFallbacks(productGrid);
 }
 
 function renderActiveFilters() {
@@ -194,6 +195,7 @@ function openOverlay(html, className = "overlay-backdrop") {
   closeOverlay(false);
   document.body.classList.add("is-locked");
   overlayRoot.innerHTML = '<div class="' + className + '" data-backdrop>' + html + '</div>';
+  attachImageFallbacks(overlayRoot);
   const focusable = $('button, input, select, a[href]', overlayRoot);
   focusable?.focus({ preventScroll: true });
 }
@@ -234,7 +236,7 @@ function renderDrawer(type) {
       const totals = cartTotals();
       const progress = Math.min(100, totals.subtotal / CONFIG.freeShippingThreshold * 100);
       const remaining = Math.max(0, CONFIG.freeShippingThreshold - totals.subtotal);
-      body += '<div class="shipping-progress">' + (remaining > 0 && !CONFIG.promoCodes[state.promo]?.type ? localize("freeShipMore").replace("{amount}", money(remaining)) : localize("freeShipUnlocked")) +
+      body += '<div class="shipping-progress">' + (remaining > 0 && state.promo !== "FREESHIP" ? localize("freeShipMore").replace("{amount}", money(remaining)) : localize("freeShipUnlocked")) +
         '<div class="shipping-progress__bar"><span style="width:' + progress + '%"></span></div></div>' +
         '<div class="promo-entry"><input id="promoInput" type="text" value="' + escapeHTML(state.promo) + '" placeholder="' + localize("promoPlaceholder") + '" aria-label="' + localize("promoPlaceholder") + '"><button type="button" id="applyPromo">' + localize("apply") + '</button></div>' +
         '<p class="promo-message" id="promoMessage"></p>' +
@@ -345,6 +347,7 @@ function openCheckout() {
       '<div class="form-field form-field--full"><label for="checkoutAddress">' + localize("address") + '</label><input id="checkoutAddress" name="address" autocomplete="street-address" required></div>' +
       '<div class="form-field form-field--full"><label for="checkoutCity">' + localize("city") + '</label><input id="checkoutCity" name="city" autocomplete="address-level2" required></div>' +
       '<div class="card-preview"><div class="card-preview__top"><span>MOMO MARKET</span><span>DEMO</span></div><div class="card-preview__number" id="cardPreviewNumber">•••• •••• •••• ••••</div><div class="card-preview__bottom"><span id="cardPreviewName">YOUR NAME</span><span id="cardPreviewExpiry">MM/YY</span></div></div>' +
+      '<div class="form-field form-field--full demo-card-tools"><button class="demo-card-link" type="button" id="useDemoCard">' + localize("useDemoCard") + '</button><span>' + localize("demoCardHint") + '</span></div>' +
       '<div class="form-field form-field--full"><label for="cardNumberInput">' + localize("cardNumber") + '</label><input id="cardNumberInput" name="card" inputmode="numeric" autocomplete="cc-number" placeholder="' + localize("demoCardHint") + '" maxlength="19" required></div>' +
       '<div class="form-field"><label for="cardExpiryInput">' + localize("expiry") + '</label><input id="cardExpiryInput" name="expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required></div>' +
       '<div class="form-field"><label for="cardCvcInput">' + localize("cvc") + '</label><input id="cardCvcInput" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" required></div>' +
@@ -355,12 +358,11 @@ function openCheckout() {
   openOverlay(html, "modal-backdrop");
 }
 
-function renderCheckoutSuccess(orderNumber) {
-  const totals = cartTotals();
+function renderCheckoutSuccess(orderNumber, totalAmount) {
   const html = '<section class="checkout-modal checkout-success" role="dialog" aria-modal="true">' +
     '<div class="checkout-success__icon">✓</div><h2>' + localize("orderSuccess") + '</h2>' +
     '<p>' + localize("orderNumber") + '<br><strong>' + orderNumber + '</strong></p>' +
-    '<p>' + localize("orderBody") + '</p><p><strong>' + localize("total") + ': ' + money(totals.total) + '</strong></p>' +
+    '<p>' + localize("orderBody") + '</p><p><strong>' + localize("total") + ': ' + money(totalAmount) + '</strong></p>' +
     '<button class="button button--dark" type="button" id="successContinue">' + localize("continueShopping") + ' ↗</button></section>';
   openOverlay(html, "modal-backdrop");
 }
@@ -383,10 +385,11 @@ function handleCheckoutSubmit(form) {
     .then(result => {
       if (!result.ok) { error.textContent = localize("paymentDeclined"); submit.disabled = false; submit.textContent = localize("placeOrder"); return; }
       const orderNumber = "MM-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const totalAmount = order.total;
       state.cart = [];
       state.promo = "";
       updateCounts();
-      renderCheckoutSuccess(orderNumber);
+      renderCheckoutSuccess(orderNumber, totalAmount);
     })
     .catch(() => { error.textContent = localize("paymentDeclined"); submit.disabled = false; });
 }
@@ -557,7 +560,6 @@ overlayRoot.addEventListener("click", event => {
     $("#cardPreviewName", overlayRoot).textContent = "DEMO CUSTOMER";
   }
 });
-const originalRenderDrawer = renderDrawer;
 // Keep fallbacks attached after each render without coupling image errors to UI state.
 const renderInitial = () => { renderStaticCopy(); attachImageFallbacks(); };
 renderInitial();
