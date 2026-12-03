@@ -1,5 +1,5 @@
-import { CONFIG, CATEGORIES, PRODUCTS, localImages, getText } from "./data.js";
-import { LANGUAGES, t, localeFor } from "./i18n.js";
+const { CONFIG, CATEGORIES, PRODUCTS, localImages, getText } = window.MOMOData;
+const { LANGUAGES, t, localeFor } = window.MOMOI18n;
 
 const STORAGE = {
   cart: "momo-market-cart-v1",
