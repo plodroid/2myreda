@@ -291,7 +291,7 @@ function renderProductModal(id) {
 
 function openFilters() {
   const categoryChecks = CATEGORIES.filter(category => category.id !== "all").map(category =>
-    '<label class="filter-check"><input type="checkbox" name="filterCategory" value="' + category.id + '"' + (state.category === category.id ? " checked" : "") + '> ' + escapeHTML(getText(category.names, state.lang)) + '</label>'
+    '<label class="filter-check"><input type="radio" name="filterCategory" value="' + category.id + '"' + (state.category === category.id ? " checked" : "") + '> ' + escapeHTML(getText(category.names, state.lang)) + '</label>'
   ).join("");
   openOverlay('<aside class="filter-drawer" role="dialog" aria-modal="true" aria-label="' + localize("filters") + '">' +
     drawerHeader(localize("filters")) +
@@ -330,7 +330,7 @@ class FakePaymentProvider {
     return { id: "demo_" + Math.random().toString(36).slice(2, 10), amount: order.total, status: "requires_confirmation" };
   }
   async confirmPayment(intent, cardDetails) {
-    await new Promise(resolve => window.setTimeout(resolve, 850));
+    await new Promise(resolve => window.setTimeout(resolve, 1500));
     const digits = cardDetails.number.replace(/\D/g, "");
     if (digits === "4000000000000002") return { ok: false, reason: "declined" };
     return { ok: true, paymentId: "sim_" + intent.id };
