@@ -35,7 +35,7 @@ const COPY = {
     invalidEmail: "Enter a valid email address.", invalidCard: "Enter a valid card number.", invalidExpiry: "Use a future MM/YY expiry.",
     invalidCvc: "Enter a valid CVC.", processing: "Processing demo payment…", orderSuccess: "Order demo complete!", orderNumber: "Demo order number",
     orderBody: "No payment was taken and nothing will be shipped. Your cart has been cleared.", continueShopping: "Back to the shop",
-    paymentDeclined: "Demo card declined. Try another test number.", demoCardHint: "Test card: 4242 4242 4242 4242",
+    paymentDeclined: "Demo card declined. Try another test number.", useDemoCard: "Use demo card", demoCardHint: "Test card: 4242 4242 4242 4242",
     searchResults: "Search results", allCategories: "All categories", newTag: "NEW", saleTag: "SALE", popularTag: "POPULAR", unavailable: "Out of stock"
   },
   zh: {
@@ -55,7 +55,7 @@ const COPY = {
     cardNumber: "银行卡号", expiry: "有效期", cvc: "安全码", cardName: "持卡人姓名", useDemoCard: "填入测试卡", placeOrder: "提交演示订单", cancel: "返回",
     required: "请填写此项。", invalidEmail: "请输入有效的邮箱。", invalidCard: "请输入有效的卡号。", invalidExpiry: "请输入未来的 MM/YY 有效期。", invalidCvc: "请输入有效的安全码。",
     processing: "正在模拟付款…", orderSuccess: "演示订单已完成！", orderNumber: "演示订单号", orderBody: "未收取任何费用，也不会寄送商品。购物袋已清空。", continueShopping: "返回商城",
-    paymentDeclined: "测试卡被拒绝，请使用其他测试卡。", demoCardHint: "测试卡：4242 4242 4242 4242", searchResults: "搜索结果", allCategories: "全部分类",
+    paymentDeclined: "测试卡被拒绝，请使用其他测试卡。", useDemoCard: "填入测试卡", demoCardHint: "测试卡：4242 4242 4242 4242", searchResults: "搜索结果", allCategories: "全部分类",
     newTag: "新品", saleTag: "促销", popularTag: "热门", unavailable: "暂时缺货"
   },
   id: {
@@ -76,7 +76,7 @@ const COPY = {
     cardNumber: "Nomor kartu", expiry: "Kedaluwarsa", cvc: "CVC", cardName: "Nama di kartu", useDemoCard: "Isi kartu demo", placeOrder: "Buat pesanan demo", cancel: "Kembali",
     required: "Kolom ini wajib diisi.", invalidEmail: "Masukkan email yang valid.", invalidCard: "Masukkan nomor kartu yang valid.", invalidExpiry: "Gunakan tanggal MM/YY di masa depan.", invalidCvc: "Masukkan CVC yang valid.",
     processing: "Memproses pembayaran demo…", orderSuccess: "Pesanan demo selesai!", orderNumber: "Nomor pesanan demo", orderBody: "Tidak ada pembayaran dan barang tidak dikirim. Tas belanjamu sudah dikosongkan.", continueShopping: "Kembali belanja",
-    paymentDeclined: "Kartu demo ditolak. Coba nomor tes lain.", demoCardHint: "Kartu tes: 4242 4242 4242 4242", searchResults: "Hasil pencarian", allCategories: "Semua kategori",
+    paymentDeclined: "Kartu demo ditolak. Coba nomor tes lain.", useDemoCard: "Isi kartu demo", demoCardHint: "Kartu tes: 4242 4242 4242 4242", searchResults: "Hasil pencarian", allCategories: "Semua kategori",
     newTag: "BARU", saleTag: "PROMO", popularTag: "POPULER", unavailable: "Stok habis"
   },
   es: {
@@ -97,7 +97,7 @@ const COPY = {
     cardNumber: "Número de tarjeta", expiry: "Caducidad", cvc: "CVC", cardName: "Nombre en la tarjeta", useDemoCard: "Usar tarjeta demo", placeOrder: "Crear pedido demo", cancel: "Volver",
     required: "Completa este campo.", invalidEmail: "Introduce un correo válido.", invalidCard: "Introduce una tarjeta válida.", invalidExpiry: "Usa una fecha MM/AA futura.", invalidCvc: "Introduce un CVC válido.",
     processing: "Procesando pago demo…", orderSuccess: "¡Pedido demo completado!", orderNumber: "Número de pedido demo", orderBody: "No se ha cobrado nada ni se enviará ningún producto. Tu bolsa está vacía.", continueShopping: "Volver a la tienda",
-    paymentDeclined: "Tarjeta demo rechazada. Prueba otro número de test.", demoCardHint: "Tarjeta de prueba: 4242 4242 4242 4242", searchResults: "Resultados", allCategories: "Todas las categorías",
+    paymentDeclined: "Tarjeta demo rechazada. Prueba otro número de test.", useDemoCard: "Usar tarjeta demo", demoCardHint: "Tarjeta de prueba: 4242 4242 4242 4242", searchResults: "Resultados", allCategories: "Todas las categorías",
     newTag: "NUEVO", saleTag: "OFERTA", popularTag: "POPULAR", unavailable: "Agotado"
   },
   fr: {
@@ -118,7 +118,7 @@ const COPY = {
     cardNumber: "Numéro de carte", expiry: "Expiration", cvc: "CVC", cardName: "Nom sur la carte", useDemoCard: "Utiliser une carte démo", placeOrder: "Créer la commande démo", cancel: "Retour",
     required: "Ce champ est obligatoire.", invalidEmail: "Saisissez une adresse e-mail valide.", invalidCard: "Saisissez un numéro de carte valide.", invalidExpiry: "Utilisez une date MM/AA future.", invalidCvc: "Saisissez un CVC valide.",
     processing: "Simulation du paiement…", orderSuccess: "Commande démo terminée !", orderNumber: "Numéro de commande démo", orderBody: "Aucun paiement n'a été effectué et rien ne sera expédié. Votre panier a été vidé.", continueShopping: "Retour à la boutique",
-    paymentDeclined: "Carte de test refusée. Essayez un autre numéro.", demoCardHint: "Carte de test : 4242 4242 4242 4242", searchResults: "Résultats", allCategories: "Toutes les catégories",
+    paymentDeclined: "Carte de test refusée. Essayez un autre numéro.", useDemoCard: "Utiliser une carte démo", demoCardHint: "Carte de test : 4242 4242 4242 4242", searchResults: "Résultats", allCategories: "Toutes les catégories",
     newTag: "NOUVEAU", saleTag: "PROMO", popularTag: "POPULAIRE", unavailable: "Épuisé"
   },
   de: {
@@ -139,7 +139,7 @@ const COPY = {
     cardNumber: "Kartennummer", expiry: "Ablaufdatum", cvc: "CVC", cardName: "Name auf der Karte", useDemoCard: "Demo-Karte einsetzen", placeOrder: "Demo-Bestellung auslösen", cancel: "Zurück",
     required: "Bitte fülle dieses Feld aus.", invalidEmail: "Gib eine gültige E-Mail-Adresse ein.", invalidCard: "Gib eine gültige Kartennummer ein.", invalidExpiry: "Nutze ein zukünftiges MM/JJ-Datum.", invalidCvc: "Gib einen gültigen CVC ein.",
     processing: "Demo-Zahlung wird verarbeitet…", orderSuccess: "Demo-Bestellung abgeschlossen!", orderNumber: "Demo-Bestellnummer", orderBody: "Es wurde nichts abgebucht und nichts wird versendet. Dein Warenkorb wurde geleert.", continueShopping: "Zurück zum Shop",
-    paymentDeclined: "Demo-Karte abgelehnt. Versuch eine andere Testnummer.", demoCardHint: "Testkarte: 4242 4242 4242 4242", searchResults: "Suchergebnisse", allCategories: "Alle Kategorien",
+    paymentDeclined: "Demo-Karte abgelehnt. Versuch eine andere Testnummer.", useDemoCard: "Demo-Karte einsetzen", demoCardHint: "Testkarte: 4242 4242 4242 4242", searchResults: "Suchergebnisse", allCategories: "Alle Kategorien",
     newTag: "NEU", saleTag: "DEAL", popularTag: "BELIEBT", unavailable: "Ausverkauft"
   },
   ar: {
@@ -160,7 +160,7 @@ const COPY = {
     cardNumber: "رقم البطاقة", expiry: "تاريخ الانتهاء", cvc: "رمز الأمان", cardName: "الاسم على البطاقة", useDemoCard: "استخدام بطاقة تجريبية", placeOrder: "إنشاء طلب تجريبي", cancel: "رجوع",
     required: "يرجى ملء هذا الحقل.", invalidEmail: "أدخل بريدًا إلكترونيًا صالحًا.", invalidCard: "أدخل رقم بطاقة صالحًا.", invalidExpiry: "أدخل تاريخًا مستقبليًا بصيغة MM/YY.", invalidCvc: "أدخل رمز أمان صالحًا.",
     processing: "جارٍ محاكاة الدفع…", orderSuccess: "اكتمل الطلب التجريبي!", orderNumber: "رقم الطلب التجريبي", orderBody: "لم يتم خصم أي مبلغ ولن يتم شحن أي شيء. تم إفراغ سلتك.", continueShopping: "العودة إلى المتجر",
-    paymentDeclined: "تم رفض البطاقة التجريبية. جرّب رقم اختبار آخر.", demoCardHint: "بطاقة اختبار: 4242 4242 4242 4242", searchResults: "نتائج البحث", allCategories: "كل الفئات",
+    paymentDeclined: "تم رفض البطاقة التجريبية. جرّب رقم اختبار آخر.", useDemoCard: "استخدام بطاقة تجريبية", demoCardHint: "بطاقة اختبار: 4242 4242 4242 4242", searchResults: "نتائج البحث", allCategories: "كل الفئات",
     newTag: "جديد", saleTag: "عرض", popularTag: "شائع", unavailable: "نفد المخزون"
   }
 };
