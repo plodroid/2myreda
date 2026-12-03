@@ -1,3 +1,4 @@
+(() => {
 // Central store configuration and demo catalog.
 const CONFIG = {
   storeName: "MOMO Market",
@@ -115,3 +116,5 @@ function getText(value, lang = "en") {
 
 // Shared namespace for the classic-script, no-build setup.
 window.MOMOData = { CONFIG, CATEGORIES, PRODUCTS, localImages, getText };
+
+})();
