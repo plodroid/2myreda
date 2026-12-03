@@ -13,7 +13,7 @@ const COPY = {
   en: {
     promoLine: "BLACK FRIDAY IS ON · UP TO 70% OFF · LITTLE FINDS, BIG DEALS",
     shop: "Shop", flashDeals: "⚡ Flash deals", navNote: "Good stuff. No big fuss.", shippingNote: "Free shipping over $65",
-    language: "Language", searchPlaceholder: "Search 10,000+ good finds", heroEyebrow: "THE BIGGEST LITTLE SALE",
+    language: "Language", searchPlaceholder: "Search gadgets, home, style & more", heroEyebrow: "THE BIGGEST LITTLE SALE",
     heroLineOne: "BLACK", heroLineTwo: "FRIDAY.", heroBody: "The stuff you didn't know you needed. The prices you'll tell your group chat about.",
     shopDeals: "Shop the deals", browseByMood: "PICK YOUR MOOD", shopByCategory: "Shop by category", categoryAside: "A little bit of everything.",
     freshPicks: "FRESH PICKS, JUST FOR YOU", allTheGoodStuff: "All the good stuff", filter: "Filter", sortBy: "Sort by",
@@ -60,7 +60,7 @@ const COPY = {
   },
   id: {
     promoLine: "BLACK FRIDAY DIMULAI · DISKON HINGGA 70% · TEMUAN KECIL, DEAL BESAR", shop: "Belanja", flashDeals: "⚡ Promo kilat", navNote: "Barang bagus, tanpa ribet.", shippingNote: "Gratis ongkir di atas $65",
-    language: "Bahasa", searchPlaceholder: "Cari 10.000+ produk menarik", heroEyebrow: "SALE KECIL, KEJUTAN BESAR", heroLineOne: "BLACK", heroLineTwo: "FRIDAY.", heroBody: "Barang yang belum kamu tahu kamu butuhkan. Harga yang wajib kamu ceritakan ke grup chat.",
+    language: "Bahasa", searchPlaceholder: "Cari gadget, rumah, gaya, dan lainnya", heroEyebrow: "SALE KECIL, KEJUTAN BESAR", heroLineOne: "BLACK", heroLineTwo: "FRIDAY.", heroBody: "Barang yang belum kamu tahu kamu butuhkan. Harga yang wajib kamu ceritakan ke grup chat.",
     shopDeals: "Lihat promo", browseByMood: "PILIH SUKAMU", shopByCategory: "Belanja per kategori", categoryAside: "Ada sedikit dari semuanya.",
     freshPicks: "PILIHAN SEGAR UNTUKMU", allTheGoodStuff: "Semua barang seru", filter: "Filter", sortBy: "Urutkan", featured: "Pilihan", priceLowHigh: "Harga: terendah", priceHighLow: "Harga: tertinggi", newest: "Terbaru",
     finds: "produk", nothingHere: "Belum ada barang yang cocok.", tryAnother: "Coba kata lain atau hapus filter.", clearFilters: "Hapus filter", endlessGoodies: "MASIH BANYAK TEMUAN SERU",
