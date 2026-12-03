@@ -276,6 +276,8 @@ img { display: block; max-width: 100%; }
 .card-preview__top { display:flex; justify-content:space-between; font-size:9px; letter-spacing:.1em; }
 .card-preview__number { font:600 16px "Space Grotesk",sans-serif; letter-spacing:.12em; }
 .card-preview__bottom { display:flex; justify-content:space-between; font-size:8px; text-transform:uppercase; }
+.demo-card-tools { display:flex; flex-direction:row; align-items:center; justify-content:space-between; color:var(--muted); font-size:8px; }
+.demo-card-link { padding:0; border:0; background:transparent; color:var(--orange); font-size:9px; font-weight:800; text-decoration:underline; }
 .checkout-actions { display:flex; gap:8px; grid-column:1/-1; margin-top:6px; }
 .checkout-actions button { flex:1; }
 .checkout-success { padding:25px 10px; text-align:center; }
